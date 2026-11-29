@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --color-marca: #7c3aed;
+  --color-fondo: #101020;
+  --color-panel: #1b1b32;
+
+  --font-display: Arial, sans-serif;
+}
