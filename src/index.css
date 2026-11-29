@@ -1,9 +1,17 @@
 @import "tailwindcss";
 
+/* Activamos el modo oscuro mediante la clase dark */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
+  /* Colores de nuestra marca */
   --color-marca: #7c3aed;
+  --color-acento: #c5f467;
+
+  /* Fondos */
   --color-fondo: #101020;
   --color-panel: #1b1b32;
 
+  /* Tipografía */
   --font-display: Arial, sans-serif;
 }
