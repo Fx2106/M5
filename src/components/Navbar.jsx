@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 function Navbar() {
   // Estado del menú móvil
   const [menuOpen, setMenuOpen] = useState(false)
 
-  // Recuperar tema guardado o utilizar preferencia del sistema
+  // Recuperar tema guardado o consultar el sistema
   const [theme, setTheme] = useState(() => {
     const savedTheme = localStorage.getItem('novakey-theme')
 
@@ -17,7 +17,7 @@ function Navbar() {
       : 'light'
   })
 
-  // Aplicar el tema a todo el documento
+  // Aplicar la clase dark a todo el documento
   useEffect(() => {
     document.documentElement.classList.toggle(
       'dark',
@@ -60,7 +60,7 @@ function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md dark:border-brand/20 dark:bg-background/95">
 
       <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-3 px-page py-3">
 
@@ -85,6 +85,8 @@ function Navbar() {
             md:static md:flex md:flex-row md:items-center
             md:justify-center md:gap-8 md:border-0
             md:bg-transparent md:p-0 md:shadow-none
+            dark:border-brand/20 dark:bg-surface
+            md:dark:bg-transparent
           `}
         >
 
@@ -124,7 +126,7 @@ function Navbar() {
           <a
             href="#comprar"
             onClick={closeMenu}
-            className="flex min-h-11 items-center justify-center rounded-pill bg-brand px-5 font-bold text-on-brand transition hover:bg-brand-strong md:hidden"
+            className="flex min-h-11 items-center justify-center rounded-pill bg-brand px-5 font-bold text-on-brand transition hover:bg-brand-strong md:hidden dark:bg-brand-strong dark:text-on-brand"
           >
             Comprar ahora →
           </a>
@@ -143,7 +145,7 @@ function Navbar() {
                 ? 'Activar modo claro'
                 : 'Activar modo oscuro'
             }
-            className="flex size-11 items-center justify-center rounded-full border border-border bg-surface text-lg text-text transition hover:border-brand focus-visible:outline-2 focus-visible:outline-brand"
+            className="flex size-11 items-center justify-center rounded-full border border-border bg-surface text-lg text-text transition hover:border-brand focus-visible:outline-2 focus-visible:outline-brand dark:border-brand/30 dark:bg-surface"
           >
             {theme === 'dark' ? '☀' : '☾'}
           </button>
@@ -151,7 +153,7 @@ function Navbar() {
           {/* COMPRAR: ESCRITORIO */}
           <a
             href="#comprar"
-            className="hidden min-h-11 items-center justify-center rounded-pill bg-brand px-5 text-sm font-bold text-on-brand transition hover:bg-brand-strong active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:flex"
+            className="hidden min-h-11 items-center justify-center rounded-pill bg-brand px-5 text-sm font-bold text-on-brand transition hover:bg-brand-strong active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:flex dark:bg-brand-strong dark:text-on-brand"
           >
             Comprar
           </a>
@@ -165,7 +167,7 @@ function Navbar() {
             }
             aria-expanded={menuOpen}
             aria-controls="primary-navigation"
-            className="flex size-11 items-center justify-center rounded-full border border-border bg-surface text-xl text-text transition hover:border-brand focus-visible:outline-2 focus-visible:outline-brand md:hidden"
+            className="flex size-11 items-center justify-center rounded-full border border-border bg-surface text-xl text-text transition hover:border-brand focus-visible:outline-2 focus-visible:outline-brand md:hidden dark:border-brand/30 dark:bg-surface"
           >
             {menuOpen ? '✕' : '☰'}
           </button>

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Modo oscuro activado mediante la clase dark de html */
+/* dark: se activa cuando html tiene la clase dark */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
@@ -27,14 +27,18 @@
   --font-body: "Inter", sans-serif;
 
   /* Escala tipográfica */
-  --text-display: clamp(2.5rem, 7vw, 5.5rem);
+  --text-display: clamp(2.5rem, 5.6vw, 5rem);
   --text-display--line-height: 1;
 
-  --text-heading: clamp(1.8rem, 4vw, 3rem);
+  --text-heading: clamp(1.8rem, 3.4vw, 3rem);
+
+  /* Tamaño específico para las teclas */
+  --text-key: 0.65rem;
+  --text-key--line-height: 1;
 
   /* Espaciado centralizado */
-  --spacing-page: 1.25rem;
-  --spacing-section: 5rem;
+  --spacing-page: clamp(1rem, 3vw, 1.5rem);
+  --spacing-section: clamp(3.5rem, 7vw, 5.5rem);
 
   --spacing-card: 1.5rem;
   --spacing-card-large: 2rem;
@@ -50,8 +54,9 @@
   --shadow-key: 0 4px 0 rgb(35 29 47 / 20%);
   --shadow-glow: 0 0 30px rgb(124 58 237 / 22%);
 
-  /* Animación de entrada */
+  /* Animaciones */
   --animate-enter: enter 0.7s ease-out both;
+  --animate-rgb-flow: rgb-flow 3.2s ease-in-out infinite;
 
   @keyframes enter {
     from {
@@ -64,13 +69,28 @@
       transform: translateY(0);
     }
   }
+
+  @keyframes rgb-flow {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scaleX(0.92);
+      filter: hue-rotate(0deg);
+    }
+
+    50% {
+      opacity: 0.85;
+      transform: scaleX(1);
+      filter: hue-rotate(45deg);
+    }
+  }
 }
 
 /* Tema oscuro */
 html.dark {
   color-scheme: dark;
 
-  /* La marca se aclara para mejorar el contraste */
+  /* La marca se aclara para mantener el contraste */
   --color-brand: #c4a6ff;
   --color-brand-strong: #dac8ff;
   --color-on-brand: #211532;
@@ -88,10 +108,10 @@ html.dark {
   --color-border: #3b304c;
   --color-key: #2b2439;
 
-  /* Adaptación de sombra */
+  /* Sombras adaptadas */
   --shadow-card: 0 16px 45px rgb(0 0 0 / 25%);
   --shadow-key: 0 4px 0 rgb(0 0 0 / 30%);
-  --shadow-glow: 0 0 30px rgb(196 166 255 / 20%);
+  --shadow-glow: 0 0 30px rgb(196 166 255 / 24%);
 }
 
 /* Tema claro */
@@ -100,22 +120,19 @@ html:not(.dark) {
 }
 
 /* Estilos generales */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  margin: 0;
   min-width: 320px;
+  margin: 0;
+  overflow-x: clip;
 
   background-color: var(--color-background);
   color: var(--color-text);
 
   font-family: var(--font-body);
-
-  /* Evita el desbordamiento horizontal sin
-     crear un contenedor que perjudique sticky */
-  overflow-x: clip;
-}
-
-html {
-  scroll-behavior: smooth;
 }
 
 button,
@@ -127,7 +144,7 @@ button {
   cursor: pointer;
 }
 
-/* Respetar la preferencia de reducir movimiento */
+/* Accesibilidad: respetar la reducción de movimiento */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
