@@ -10,6 +10,10 @@ La mayor parte del proyecto se ha desarrollado con ayuda de IA. Se ha utilizado 
 
 ## Autopsia
 
-Para implementar el modo oscuro utilizo useState de React y aplico la clase dark a un contenedor principal de la página. He elegido esta opción para mantener el estado del tema dentro de React y actualizar la interfaz cuando cambia. La alternativa descartada sería modificar directamente la clase del elemento <html> mediante document.documentElement.classList.toggle().
+1. Crear dos distribuciones diferentes del teclado según el dispositivo.
 
-Para representar el teclado utilizo un array de teclas y el método .map() para generar los elementos mediante Grid. He elegido esta solución en lugar de escribir cada tecla individualmente en JSX, porque permite modificar su contenido y distribución desde el array sin duplicar código.
+Decidí utilizar un teclado simplificado con distribución WASD en móvil y tablet, y mostrar el teclado completo en escritorio. Lo hice porque en pantallas pequeñas las teclas quedaban demasiado juntas y sus etiquetas eran difíciles de leer. Así priorizo la legibilidad y mantengo una representación más detallada en pantallas grandes.
+
+2. Generar las teclas mediante arrays de objetos y map().
+
+Decidí guardar la información de cada tecla en objetos dentro de arrays, indicando su etiqueta, tamaño y si tiene un color especial. Después utilizo map() para generar los elementos. Elegí este método porque evita repetir código JSX, facilita modificar la distribución del teclado y permite dar tamaños diferentes a teclas como Shift, Enter y Space.
