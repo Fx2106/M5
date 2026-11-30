@@ -1,17 +1,99 @@
 @import "tailwindcss";
 
-/* Activamos el modo oscuro mediante la clase dark */
+/* Activar dark: cuando html tenga la clase dark */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Colores de nuestra marca */
-  --color-marca: #7c3aed;
-  --color-acento: #c5f467;
+  /* Colores de marca */
+  --color-brand: #7c3aed;
+  --color-brand-strong: #5b21b6;
+  --color-accent: #d7ff70;
 
-  /* Fondos */
-  --color-fondo: #101020;
-  --color-panel: #1b1b32;
+  /* Colores semánticos */
+  --color-background: #f7f5fb;
+  --color-surface: #ffffff;
+  --color-surface-raised: #eeebf5;
+  --color-text: #191525;
+  --color-muted: #686174;
+  --color-border: #ddd7e8;
+  --color-key: #f2eff7;
 
-  /* Tipografía */
-  --font-display: Arial, sans-serif;
+  /* Tipografías */
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  /* Tamaños de texto */
+  --text-display: clamp(2.5rem, 7vw, 5.5rem);
+  --text-display--line-height: 1;
+
+  --text-heading: clamp(1.8rem, 4vw, 3rem);
+
+  /* Espaciado personalizado */
+  --spacing-page: 1.25rem;
+  --spacing-section: 5rem;
+
+  /* Bordes */
+  --radius-card: 1.5rem;
+  --radius-key: 0.55rem;
+  --radius-pill: 999px;
+
+  /* Sombras */
+  --shadow-card: 0 16px 45px rgb(25 21 38 / 10%);
+  --shadow-key: 0 4px 0 rgb(35 29 47 / 20%);
+  --shadow-glow: 0 0 30px rgb(124 58 237 / 22%);
+
+  /* Animación de entrada (bonus) */
+  --animate-enter: enter 0.7s ease-out both;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Tema oscuro */
+html.dark {
+  color-scheme: dark;
+
+  --color-background: #0d0a16;
+  --color-surface: #171321;
+  --color-surface-raised: #211a2d;
+  --color-text: #f8f5ff;
+  --color-muted: #b8aec8;
+  --color-border: #3b304c;
+  --color-key: #2b2439;
+}
+
+/* Tema claro */
+html:not(.dark) {
+  color-scheme: light;
+}
+
+/* Estilos generales */
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+html {
+  scroll-behavior: smooth;
 }
