@@ -1,6 +1,5 @@
 // Teclas del teclado completo.
-// Las teclas normales ocupan una columna.
-// Las especiales indican cuántas columnas necesitan.
+// Cada objeto representa una tecla y su tamaño en el Grid.
 
 const keyRows = [
   [
@@ -20,7 +19,6 @@ const keyRows = [
     { label: 'PRT' },
     { label: 'DEL' },
   ],
-
   [
     { label: '1' },
     { label: '2' },
@@ -36,7 +34,6 @@ const keyRows = [
     { label: '+' },
     { label: 'BKSP', span: 'col-span-3', accent: true },
   ],
-
   [
     { label: 'TAB', span: 'col-span-2', accent: true },
     { label: 'Q' },
@@ -53,7 +50,6 @@ const keyRows = [
     { label: ']' },
     { label: '\\' },
   ],
-
   [
     { label: 'CAPS', span: 'col-span-2', accent: true },
     { label: 'A' },
@@ -69,7 +65,6 @@ const keyRows = [
     { label: "'" },
     { label: 'ENTER', span: 'col-span-2', accent: true },
   ],
-
   [
     { label: 'SHIFT', span: 'col-span-2', accent: true },
     { label: 'Z' },
@@ -84,7 +79,6 @@ const keyRows = [
     { label: '/' },
     { label: 'SHIFT', span: 'col-span-3', accent: true },
   ],
-
   [
     { label: 'CTRL' },
     { label: 'FN' },
@@ -97,11 +91,41 @@ const keyRows = [
   ],
 ]
 
-// Versión simplificada para móvil
+// Versión simplificada para móvil y tablet
+// Destacamos las teclas WASD.
 const mobileRows = [
-  ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
-  ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
-  ['Z', 'X', 'C', 'V', 'B', 'N', 'M'],
+  [
+    { label: 'Q' },
+    { label: 'W', accent: true },
+    { label: 'E' },
+    { label: 'R' },
+    { label: 'T' },
+    { label: 'Y' },
+    { label: 'U' },
+    { label: 'I' },
+    { label: 'O' },
+    { label: 'P' },
+  ],
+  [
+    { label: 'A', accent: true },
+    { label: 'S', accent: true },
+    { label: 'D', accent: true },
+    { label: 'F' },
+    { label: 'G' },
+    { label: 'H' },
+    { label: 'J' },
+    { label: 'K' },
+    { label: 'L' },
+  ],
+  [
+    { label: 'Z' },
+    { label: 'X' },
+    { label: 'C' },
+    { label: 'V' },
+    { label: 'B' },
+    { label: 'N' },
+    { label: 'M' },
+  ],
 ]
 
 function Keyboard() {
@@ -115,9 +139,9 @@ function Keyboard() {
       <div className="absolute inset-10 rounded-full bg-brand/20 blur-3xl" />
 
       {/* Cuerpo del teclado */}
-      <div className="relative rounded-card border border-border bg-surface-raised p-3 shadow-card transition duration-500 hover:rotate-0 sm:rotate-[-1deg] sm:p-5">
+      <div className="relative rounded-card border border-border bg-surface-raised p-3 shadow-card transition duration-500 hover:rotate-0 sm:rotate-[-1deg] sm:p-card">
 
-        {/* Cabecera del teclado */}
+        {/* Identificación del producto */}
         <div className="mb-5 flex items-center justify-between">
           <span className="font-display text-xs font-bold tracking-widest text-brand">
             NOVAKEY / N5 PRO
@@ -128,13 +152,13 @@ function Keyboard() {
           </span>
         </div>
 
-        {/* TECLADO COMPLETO: tablet y escritorio */}
-        <div className="hidden flex-col gap-2 sm:flex">
+        {/* TECLADO COMPLETO: escritorio */}
+        <div className="hidden flex-col gap-2 lg:flex">
 
           {keyRows.map((row, rowIndex) => (
             <div
               key={rowIndex}
-              className="grid grid-cols-15 gap-1.5"
+              className="grid grid-cols-15 gap-1"
             >
               {row.map((key, keyIndex) => (
                 <kbd
@@ -145,10 +169,8 @@ function Keyboard() {
                     overflow-hidden rounded-key border border-border
                     px-0.5 text-[8px] font-bold
                     shadow-key transition duration-200
-                    hover:-translate-y-0.5
-                    hover:shadow-glow hover:ring-1 hover:ring-accent
-                    sm:h-10 sm:text-[9px]
-                    lg:h-11 lg:text-[10px]
+                    hover:-translate-y-0.5 hover:ring-1 hover:ring-accent
+                    xl:h-11 xl:text-[10px]
                     ${
                       key.accent
                         ? 'border-brand bg-brand text-on-brand'
@@ -164,27 +186,30 @@ function Keyboard() {
 
         </div>
 
-        {/* TECLADO SIMPLIFICADO: móvil */}
-        <div className="flex flex-col gap-2 sm:hidden">
+        {/* TECLADO SIMPLIFICADO: móvil y tablet */}
+        <div className="flex flex-col gap-2 lg:hidden">
 
           {mobileRows.map((row, rowIndex) => (
             <div
               key={rowIndex}
               className="flex justify-center gap-1"
             >
-              {row.map((letter) => (
+              {row.map((key) => (
                 <kbd
-                  key={letter}
+                  key={key.label}
                   className={`
                     flex h-8 w-6 shrink-0 items-center justify-center
                     rounded-key border border-border
-                    bg-key font-display text-[10px] font-bold text-text
-                    shadow-key transition
-                    hover:border-brand hover:bg-brand
-                    hover:text-on-brand
+                    font-display text-[10px] font-bold
+                    shadow-key transition duration-200
+                    ${
+                      key.accent
+                        ? 'border-brand bg-brand text-on-brand'
+                        : 'bg-key text-text'
+                    }
                   `}
                 >
-                  {letter}
+                  {key.label}
                 </kbd>
               ))}
             </div>
@@ -193,17 +218,19 @@ function Keyboard() {
           {/* Barra espaciadora */}
           <div className="flex justify-center pt-1">
             <kbd
-              className="flex h-8 w-40 items-center justify-center rounded-key border border-brand bg-brand text-[9px] font-bold tracking-widest text-on-brand shadow-key"
+              className="flex h-8 w-40 items-center justify-center rounded-key border border-brand bg-brand text-[10px] font-bold tracking-widest text-on-brand shadow-key"
             >
               SPACE
             </kbd>
           </div>
 
+          <p className="mt-1 text-center text-[10px] font-semibold tracking-widest text-muted">
+            WASD GAMING LAYOUT
+          </p>
         </div>
 
         {/* Indicadores RGB */}
         <div className="mt-5 flex items-center justify-between">
-
           <div className="flex gap-1.5">
             <span className="size-2 rounded-full bg-brand" />
             <span className="size-2 rounded-full bg-accent" />
