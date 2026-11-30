@@ -1,16 +1,15 @@
-# React + Vite
+# NOVAKEY — Misión 5
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Descripción del proyecto
 
-Currently, two official plugins are available:
+NOVAKEY es una landing page de presentación de un teclado mecánico gaming ficticio. El objetivo es crear una página atractiva, responsive y con identidad visual propia utilizando React y Tailwind CSS v4.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Uso de inteligencia artificial
 
-## React Compiler
+La mayor parte del proyecto se ha desarrollado con ayuda de inteligencia artificial, principalmente ChatGPT. Se ha utilizado para generar código, proponer el diseño, organizar las secciones y ayudar con la configuración de React y Tailwind CSS.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Autopsia
 
-## Expanding the ESLint configuration
+Para implementar el modo oscuro utilizo useState de React y aplico la clase dark a un contenedor principal de la página. He elegido esta opción para mantener el estado del tema dentro de React y actualizar la interfaz cuando cambia. La alternativa descartada sería modificar directamente la clase del elemento <html> mediante document.documentElement.classList.toggle().
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Para representar el teclado utilizo un array de teclas y el método .map() para generar los elementos mediante Grid. He elegido esta solución en lugar de escribir cada tecla individualmente en JSX, porque permite modificar su contenido y distribución desde el array sin duplicar código.
