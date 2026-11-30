@@ -6,7 +6,7 @@ NOVAKEY es una landing page de presentación de un teclado mecánico gaming fict
 
 ## Uso de inteligencia artificial
 
-La mayor parte del proyecto se ha desarrollado con ayuda de inteligencia artificial, principalmente ChatGPT. Se ha utilizado para generar código, proponer el diseño, organizar las secciones y ayudar con la configuración de React y Tailwind CSS.
+La mayor parte del proyecto se ha desarrollado con ayuda de IA. Se ha utilizado para generar código, proponer el diseño, organizar las secciones y ayudar con la configuración de React y Tailwind CSS.
 
 ## Autopsia
 
