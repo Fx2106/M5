@@ -1,18 +1,22 @@
 @import "tailwindcss";
 
-/* Activar dark: cuando html tenga la clase dark */
+/* Modo oscuro activado mediante la clase dark de html */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   /* Colores de marca */
   --color-brand: #7c3aed;
   --color-brand-strong: #5b21b6;
+  --color-on-brand: #ffffff;
+
   --color-accent: #d7ff70;
+  --color-on-accent: #191525;
 
   /* Colores semánticos */
   --color-background: #f7f5fb;
   --color-surface: #ffffff;
   --color-surface-raised: #eeebf5;
+
   --color-text: #191525;
   --color-muted: #686174;
   --color-border: #ddd7e8;
@@ -22,15 +26,19 @@
   --font-display: "Space Grotesk", sans-serif;
   --font-body: "Inter", sans-serif;
 
-  /* Tamaños de texto */
+  /* Escala tipográfica */
   --text-display: clamp(2.5rem, 7vw, 5.5rem);
   --text-display--line-height: 1;
 
   --text-heading: clamp(1.8rem, 4vw, 3rem);
 
-  /* Espaciado personalizado */
+  /* Espaciado centralizado */
   --spacing-page: 1.25rem;
   --spacing-section: 5rem;
+
+  --spacing-card: 1.5rem;
+  --spacing-card-large: 2rem;
+  --spacing-card-xl: 3rem;
 
   /* Bordes */
   --radius-card: 1.5rem;
@@ -42,7 +50,7 @@
   --shadow-key: 0 4px 0 rgb(35 29 47 / 20%);
   --shadow-glow: 0 0 30px rgb(124 58 237 / 22%);
 
-  /* Animación de entrada (bonus) */
+  /* Animación de entrada */
   --animate-enter: enter 0.7s ease-out both;
 
   @keyframes enter {
@@ -62,13 +70,28 @@
 html.dark {
   color-scheme: dark;
 
+  /* La marca se aclara para mejorar el contraste */
+  --color-brand: #c4a6ff;
+  --color-brand-strong: #dac8ff;
+  --color-on-brand: #211532;
+
+  --color-accent: #d7ff70;
+  --color-on-accent: #191525;
+
+  /* Superficies */
   --color-background: #0d0a16;
   --color-surface: #171321;
   --color-surface-raised: #211a2d;
+
   --color-text: #f8f5ff;
   --color-muted: #b8aec8;
   --color-border: #3b304c;
   --color-key: #2b2439;
+
+  /* Adaptación de sombra */
+  --shadow-card: 0 16px 45px rgb(0 0 0 / 25%);
+  --shadow-key: 0 4px 0 rgb(0 0 0 / 30%);
+  --shadow-glow: 0 0 30px rgb(196 166 255 / 20%);
 }
 
 /* Tema claro */
@@ -80,9 +103,19 @@ html:not(.dark) {
 body {
   margin: 0;
   min-width: 320px;
+
   background-color: var(--color-background);
   color: var(--color-text);
+
   font-family: var(--font-body);
+
+  /* Evita el desbordamiento horizontal sin
+     crear un contenedor que perjudique sticky */
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 button,
@@ -94,6 +127,17 @@ button {
   cursor: pointer;
 }
 
-html {
-  scroll-behavior: smooth;
+/* Respetar la preferencia de reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

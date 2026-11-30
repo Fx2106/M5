@@ -4,7 +4,7 @@ function Navbar() {
   // Estado del menú móvil
   const [menuOpen, setMenuOpen] = useState(false)
 
-  // Detectar el tema guardado o la preferencia del sistema
+  // Recuperar tema guardado o utilizar preferencia del sistema
   const [theme, setTheme] = useState(() => {
     const savedTheme = localStorage.getItem('novakey-theme')
 
@@ -54,7 +54,7 @@ function Navbar() {
     setTheme(newTheme)
   }
 
-  // Cerrar el menú al pulsar un enlace
+  // Cerrar el menú
   function closeMenu() {
     setMenuOpen(false)
   }
@@ -62,13 +62,13 @@ function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
 
-      <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-3 px-page py-4 md:grid-cols-[1fr_auto_1fr]">
+      <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-3 px-page py-3">
 
         {/* LOGO */}
         <a
           href="#inicio"
-          className="font-display text-xl font-bold tracking-tight text-text"
           onClick={closeMenu}
+          className="shrink-0 font-display text-xl font-bold tracking-tight text-text"
         >
           NOVAKEY<span className="text-brand">.</span>
         </a>
@@ -81,12 +81,13 @@ function Navbar() {
             ${menuOpen ? 'flex' : 'hidden'}
             absolute left-0 right-0 top-full
             flex-col gap-5 border-b border-border
-            bg-surface px-page py-6
+            bg-surface px-page py-6 shadow-card
             md:static md:flex md:flex-row md:items-center
             md:justify-center md:gap-8 md:border-0
-            md:bg-transparent md:p-0
+            md:bg-transparent md:p-0 md:shadow-none
           `}
         >
+
           <a
             href="#inicio"
             onClick={closeMenu}
@@ -118,10 +119,20 @@ function Navbar() {
           >
             Especificaciones
           </a>
+
+          {/* Comprar dentro del menú móvil */}
+          <a
+            href="#comprar"
+            onClick={closeMenu}
+            className="flex min-h-11 items-center justify-center rounded-pill bg-brand px-5 font-bold text-on-brand transition hover:bg-brand-strong md:hidden"
+          >
+            Comprar ahora →
+          </a>
+
         </nav>
 
         {/* BOTONES */}
-        <div className="flex items-center justify-end gap-2">
+        <div className="flex shrink-0 items-center gap-2">
 
           {/* CAMBIO DE TEMA */}
           <button
@@ -132,20 +143,20 @@ function Navbar() {
                 ? 'Activar modo claro'
                 : 'Activar modo oscuro'
             }
-            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-lg transition hover:border-brand focus-visible:outline-2 focus-visible:outline-brand"
+            className="flex size-11 items-center justify-center rounded-full border border-border bg-surface text-lg text-text transition hover:border-brand focus-visible:outline-2 focus-visible:outline-brand"
           >
             {theme === 'dark' ? '☀' : '☾'}
           </button>
 
-          {/* BOTÓN DE COMPRA */}
+          {/* COMPRAR: ESCRITORIO */}
           <a
             href="#comprar"
-            className="flex min-h-11 items-center justify-center rounded-pill bg-brand px-4 text-sm font-bold text-white transition hover:bg-brand-strong active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="hidden min-h-11 items-center justify-center rounded-pill bg-brand px-5 text-sm font-bold text-on-brand transition hover:bg-brand-strong active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:flex"
           >
             Comprar
           </a>
 
-          {/* MENÚ HAMBURGUESA */}
+          {/* HAMBURGUESA: MÓVIL */}
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -154,7 +165,7 @@ function Navbar() {
             }
             aria-expanded={menuOpen}
             aria-controls="primary-navigation"
-            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-xl text-text transition hover:border-brand focus-visible:outline-2 focus-visible:outline-brand md:hidden"
+            className="flex size-11 items-center justify-center rounded-full border border-border bg-surface text-xl text-text transition hover:border-brand focus-visible:outline-2 focus-visible:outline-brand md:hidden"
           >
             {menuOpen ? '✕' : '☰'}
           </button>
